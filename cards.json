@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Skup cijelih brojeva",
+    "grade": "6",
+    "description": "Skup cijelih brojeva označava se sa ℤ. Sadrži sve prirodne brojeve, njihove suprotnosti i nulu."
+  },
+  {
+    "name": "Sabiranje cijelih brojeva",
+    "grade": "6",
+    "description": "Ako su brojevi istog znaka – sabiramo apsolutne vrijednosti i zadržavamo znak. Ako su različitog znaka – oduzimamo manju apsolutnu vrijednost od veće i uzimamo znak veće vrijednosti."
+  },
+  {
+    "name": "Oduzimanje cijelih brojeva",
+    "grade": "6",
+    "description": "Oduzimanje pretvaramo u sabiranje suprotnog broja: $a - b = a + (-b)$."
+  }
+]

@@ -1,0 +1,221 @@
+:root {
+  --bg: #f4f6f8;
+  --card: #fff;
+  --primary: #007bff;
+  --text: #222;
+  --muted: #666;
+  --tag-bg: #007bff;
+  --tag-color: #fff;
+}
+
+body.dark {
+  --bg: #1e2832;
+  --card: #24313c;
+  --primary: #4fa3ff;
+  --text: #e9eef3;
+  --muted: #a8b6c2;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Header & Nav */
+.site-header, .main-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--card);
+  border-bottom: 1px solid #ddd;
+}
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  flex-wrap: wrap;
+}
+.nav-link {
+  color: var(--text);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+.nav-link:hover { background: #e8e8e8; }
+body.dark .nav-link:hover { background: #2c3e50; }
+
+.nav-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Layout */
+.container {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  margin-bottom: 14px;
+}
+
+/* Forma */
+.card-form {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+  margin-bottom: 18px;
+}
+.card-form label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+#addCardBtn, #cancelEditBtn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#cancelEditBtn { background: #888; }
+
+/* Kartice */
+#cardContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s;
+}
+.card:hover { transform: translateY(-4px); }
+.card h3 { margin-top: 20px; color:#02549e; }
+.grade-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #fa6706;
+  color: var(--tag-color);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.card-admin {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.card-admin button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.card-admin .delete-btn { background: #c0392b; }
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  z-index: 1200;
+  overflow: auto;
+  padding: 0;
+}
+.modal-content {
+  background: var(--card);
+  border-radius: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.close-btn {
+  font-size: 24px;
+  align-self: flex-end;
+  margin: 10px;
+  background: #eee;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.modal-body {
+  flex: 1;
+  padding: 10px;
+}
+.modal-body embed {
+  width: 100%;
+  height: calc(100vh - 60px);
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  border-top: 1px solid #ddd;
+}
+.footer-admin {
+  background: none;
+  color: var(--muted);
+  border: 1px solid transparent;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.footer-admin:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .main-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #cardContainer {
+    grid-template-columns: repeat(auto-fill, minmax(180px,1fr));
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
+  .card {
+    padding: 12px;
+  }
+}
+@media (max-width: 480px) {
+  #cardContainer {
+    grid-template-columns: 1fr;
+  }
+  .modal-body embed {
+    height: calc(100vh - 50px);
+  }
+}
